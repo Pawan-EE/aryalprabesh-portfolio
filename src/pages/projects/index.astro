@@ -1,0 +1,9 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import {projects} from '../../data/site';
+---
+<Layout title="Projects">
+  <header class="page-heading"><p class="eyebrow">Things from my desk</p><h1>Projects</h1><p class="lede">Some built. Some still taking shape.<br />A record of what I’m trying to understand.</p></header>
+  <div class="project-index">{projects.map(project => <article class="project-entry"><div class="project-meta"><span>{project.category}</span><span>{project.status}</span></div><div><h2><a href={`/projects/${project.slug}/`}>{project.name}</a></h2><p>{project.summary}</p><a class="text-link" href={`/projects/${project.slug}/`}>Project overview</a></div></article>)}</div>
+  <aside class="small-note"><h2>Also on the bench</h2><p>Laser engraver, drone, and other robotics experiments. I’ll add them here when I have something useful to show.</p></aside>
+</Layout>

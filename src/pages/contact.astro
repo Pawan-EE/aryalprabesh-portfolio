@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Socials from '../components/Socials.astro';
+import {site} from '../data/site';
+---
+<Layout title="Contact">
+  <header class="page-heading"><p class="eyebrow">Get in touch</p><h1>Say hello.</h1><p class="lede">A project idea, an internship, a photography question.<br />I’d like to hear from you.</p></header>
+  <div class="contact-grid section-rule"><div><a class="email-link" href={`mailto:${site.email}`}>{site.email}</a><Socials /><p class="contact-note">Email is a good place to start.</p></div><form id="contact-form"><h2>Write me a message</h2><p id="form-help">This opens a draft in your email app. You review and send it there.</p><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="100" required /><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required /><label for="message">Message</label><textarea id="message" name="message" rows="5" maxlength="3000" required></textarea><button class="button" type="submit" aria-describedby="form-help">Open email draft</button><p id="form-status" role="status" aria-live="polite"></p><noscript><p>Please <a href={`mailto:${site.email}`}>email me directly</a>; this draft builder needs JavaScript.</p></noscript></form></div>
+  <script>
+    const form = document.querySelector<HTMLFormElement>('#contact-form');
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const message = String(data.get('message') || '').trim();
+      const status = document.querySelector<HTMLElement>('#form-status');
+      if (!name || !message) { if (status) status.textContent = 'Please add your name and a message.'; return; }
+      const subject = encodeURIComponent(`Website message from ${name}`);
+      const body = encodeURIComponent(`${message}\n\n${name}\n${data.get('email')}`);
+      window.location.href = `mailto:aryalprabesh2002@gmail.com?subject=${subject}&body=${body}`;
+      if (status) status.textContent = 'Your email app should open with a draft. Nothing has been sent yet. If it does not open, email me directly using the address on this page.';
+    });
+  </script>
+</Layout>

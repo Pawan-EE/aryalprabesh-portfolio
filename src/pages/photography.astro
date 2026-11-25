@@ -1,0 +1,9 @@
+---
+import Layout from '../layouts/Layout.astro';
+import {site, photographs} from '../data/site';
+---
+<Layout title="Photography & astronomy">
+  <header class="page-heading"><p class="eyebrow">Away from the desk</p><h1>Looking a little<br /><em>longer.</em></h1><p class="lede">Portraits, nature, small details, and the night sky.</p></header>
+  {photographs.length ? <div class="photo-grid">{photographs.map(photo => <figure><a href={photo.src}><img src={photo.src} alt={photo.alt} loading="lazy" /></a><figcaption><span>{photo.caption}</span><span>{photo.category}</span></figcaption></figure>)}</div> : <section class="photo-empty"><p class="eyebrow">The photo collection</p><h2>I’m making room<br />for my photographs.</h2><p>The gallery isn’t here yet. For now, you can find my photos on Instagram.</p><a class="text-link" href={site.instagram}>@aryal2002 on Instagram</a></section>}
+  <section class="story-grid section-rule sky-section"><p class="eyebrow">After dark</p><div class="prose"><h2>The Moon, stars,<br />and longer exposures.</h2><p>Astronomy brings my interests in photography and physics together. I want to get better at tracking, stacking, and understanding what the camera records.</p><p>When I add sky photographs here, I want to include the capture details too—the exposure, equipment, and what I was trying.</p></div></section>
+</Layout>
