@@ -29,3 +29,9 @@ pnpm-debug.log*
 *.pem
 *.key
 
+
+# Deployment SSH keys (keep outside the repository)
+portfolio_github*
+portfolio_actions*
+id_ed25519*
+id_rsa*
